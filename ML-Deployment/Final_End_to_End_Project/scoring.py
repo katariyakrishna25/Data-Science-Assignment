@@ -1,24 +1,13 @@
-from pathlib import Path
-
 import joblib
 import pandas as pd
 
-FEATURE_COLUMNS = [
-    "monthly_income_inr",
-    "loan_amount_inr",
-    "tenure_months",
-    "credit_score",
-    "existing_emi_inr",
-]
-MODEL_PATH = Path(__file__).resolve().parent / "loan_model.joblib"
-
-_model = joblib.load(MODEL_PATH)
+COLS = ["monthly_income_inr", "loan_amount_inr", "tenure_months", "credit_score", "existing_emi_inr"]
+model = joblib.load("loan_model.joblib")
 
 
 def score_application(data: dict) -> dict:
-    """Score a single loan application and return default probability and decision."""
-    row = pd.DataFrame([data], columns=FEATURE_COLUMNS)
-    prob = round(float(_model.predict_proba(row)[0, 1]), 3)
+    row = pd.DataFrame([[data[c] for c in COLS]], columns=COLS)
+    prob = round(float(model.predict_proba(row)[0][1]), 3)
 
     if prob < 0.30:
         decision = "Approve"
