@@ -1,0 +1,5 @@
+streamlit
+requests
+joblib
+pandas
+scikit-learn==1.7.2

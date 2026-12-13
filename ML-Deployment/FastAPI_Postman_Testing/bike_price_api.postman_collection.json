@@ -1,0 +1,328 @@
+{
+ "info": {
+  "_postman_id": "a7b4c2d1-1122-4455-8899-001122334455",
+  "name": "bike_price_api",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "GET /health",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('Status code is 200', function () {",
+       "    pm.response.to.have.status(200);",
+       "});",
+       "pm.test('Health status is ok', function () {",
+       "    const data = pm.response.json();",
+       "    pm.expect(data.status).to.eql('ok');",
+       "});"
+      ],
+      "type": "text/javascript"
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": {
+     "raw": "http://127.0.0.1:8000/health",
+     "protocol": "http",
+     "host": [
+      "127",
+      "0",
+      "0",
+      "1"
+     ],
+     "port": "8000",
+     "path": [
+      "health"
+     ]
+    }
+   },
+   "response": []
+  },
+  {
+   "name": "POST /predict (Valid Listing 1)",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('Status code is 200', function () {",
+       "    pm.response.to.have.status(200);",
+       "});",
+       "pm.test('predicted_price_inr is a positive number', function () {",
+       "    const data = pm.response.json();",
+       "    pm.expect(data.predicted_price_inr).to.be.a('number');",
+       "    pm.expect(data.predicted_price_inr).to.be.above(0);",
+       "});"
+      ],
+      "type": "text/javascript"
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"age_years\": 4,\n  \"km_driven\": 32000,\n  \"engine_cc\": 150,\n  \"owner_count\": 1,\n  \"brand_tier\": 2\n}"
+    },
+    "url": {
+     "raw": "http://127.0.0.1:8000/predict",
+     "protocol": "http",
+     "host": [
+      "127",
+      "0",
+      "0",
+      "1"
+     ],
+     "port": "8000",
+     "path": [
+      "predict"
+     ]
+    }
+   },
+   "response": []
+  },
+  {
+   "name": "POST /predict (Valid Listing 2)",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('Status code is 200', function () {",
+       "    pm.response.to.have.status(200);",
+       "});",
+       "pm.test('predicted_price_inr is a positive number', function () {",
+       "    const data = pm.response.json();",
+       "    pm.expect(data.predicted_price_inr).to.be.a('number');",
+       "    pm.expect(data.predicted_price_inr).to.be.above(0);",
+       "});"
+      ],
+      "type": "text/javascript"
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"age_years\": 2,\n  \"km_driven\": 12000,\n  \"engine_cc\": 350,\n  \"owner_count\": 1,\n  \"brand_tier\": 3\n}"
+    },
+    "url": {
+     "raw": "http://127.0.0.1:8000/predict",
+     "protocol": "http",
+     "host": [
+      "127",
+      "0",
+      "0",
+      "1"
+     ],
+     "port": "8000",
+     "path": [
+      "predict"
+     ]
+    }
+   },
+   "response": []
+  },
+  {
+   "name": "error_cases",
+   "item": [
+    {
+     "name": "Wrong Path (/predicts -> 404)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('Status code is 404', function () {",
+         "    pm.response.to.have.status(404);",
+         "});"
+        ],
+        "type": "text/javascript"
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"age_years\": 4,\n  \"km_driven\": 32000,\n  \"engine_cc\": 150,\n  \"owner_count\": 1,\n  \"brand_tier\": 2\n}"
+      },
+      "url": {
+       "raw": "http://127.0.0.1:8000/predicts",
+       "protocol": "http",
+       "host": [
+        "127",
+        "0",
+        "0",
+        "1"
+       ],
+       "port": "8000",
+       "path": [
+        "predicts"
+       ]
+      }
+     },
+     "response": []
+    },
+    {
+     "name": "Wrong Method (GET /predict -> 405)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('Status code is 405', function () {",
+         "    pm.response.to.have.status(405);",
+         "});"
+        ],
+        "type": "text/javascript"
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "http://127.0.0.1:8000/predict",
+       "protocol": "http",
+       "host": [
+        "127",
+        "0",
+        "0",
+        "1"
+       ],
+       "port": "8000",
+       "path": [
+        "predict"
+       ]
+      }
+     },
+     "response": []
+    },
+    {
+     "name": "Missing engine_cc (422)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('Status code is 422', function () {",
+         "    pm.response.to.have.status(422);",
+         "});",
+         "pm.test('Error is invalid_input with engine_cc field', function () {",
+         "    const data = pm.response.json();",
+         "    pm.expect(data.error).to.eql('invalid_input');",
+         "    pm.expect(data.fields).to.include('engine_cc');",
+         "});"
+        ],
+        "type": "text/javascript"
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"age_years\": 4,\n  \"km_driven\": 32000,\n  \"owner_count\": 1,\n  \"brand_tier\": 2\n}"
+      },
+      "url": {
+       "raw": "http://127.0.0.1:8000/predict",
+       "protocol": "http",
+       "host": [
+        "127",
+        "0",
+        "0",
+        "1"
+       ],
+       "port": "8000",
+       "path": [
+        "predict"
+       ]
+      }
+     },
+     "response": []
+    },
+    {
+     "name": "Invalid km_driven text (422)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('Status code is 422', function () {",
+         "    pm.response.to.have.status(422);",
+         "});",
+         "pm.test('Error is invalid_input with km_driven field', function () {",
+         "    const data = pm.response.json();",
+         "    pm.expect(data.error).to.eql('invalid_input');",
+         "    pm.expect(data.fields).to.include('km_driven');",
+         "});"
+        ],
+        "type": "text/javascript"
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"age_years\": 4,\n  \"km_driven\": \"abc\",\n  \"engine_cc\": 150,\n  \"owner_count\": 1,\n  \"brand_tier\": 2\n}"
+      },
+      "url": {
+       "raw": "http://127.0.0.1:8000/predict",
+       "protocol": "http",
+       "host": [
+        "127",
+        "0",
+        "0",
+        "1"
+       ],
+       "port": "8000",
+       "path": [
+        "predict"
+       ]
+      }
+     },
+     "response": []
+    }
+   ]
+  }
+ ]
+}
