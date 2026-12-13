@@ -1,0 +1,6 @@
+term,value,effect_per_1_unit
+intercept,43.73462025758516,Baseline when features = 0
+flat_area_sqft,0.11912599684580341,+0.1191 monthly_units per +1 flat_area_sqft
+carpet_area_sqft,-0.006712678973771334,-0.0067 monthly_units per +1 carpet_area_sqft
+occupants,14.803847733368054,+14.8038 monthly_units per +1 occupants
+ac_count,18.975192680496342,+18.9752 monthly_units per +1 ac_count

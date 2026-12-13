@@ -1,0 +1,20 @@
+feature,corr,rfe,rf
+km__km_driven,True,False,True
+age__age_years,True,True,True
+cat__brand_Bajaj,False,False,False
+cat__brand_Hero,False,False,False
+cat__brand_Honda,False,False,False
+cat__brand_Royal Enfield,False,False,False
+cat__brand_TVS,False,False,False
+cat__brand_nan,False,False,False
+cat__fuel_Electric,True,True,True
+cat__fuel_Petrol,True,True,True
+cat__city_Ahmedabad,False,False,False
+cat__city_Rajkot,False,False,False
+cat__city_Surat,False,False,False
+cat__city_Vadodara,False,False,False
+cat__condition_grade_Excellent,True,True,True
+cat__condition_grade_Fair,False,False,False
+cat__condition_grade_Good,False,False,False
+cat__condition_grade_Poor,True,True,False
+cat__condition_grade_nan,False,False,False
