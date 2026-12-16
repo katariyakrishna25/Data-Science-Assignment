@@ -1,0 +1,3 @@
+model,train_accuracy,test_accuracy,gap_train_minus_test
+DecisionTree,1.0,0.5866666666666667,0.41333333333333333
+RandomForest (n=100),1.0,0.6453333333333333,0.3546666666666667
