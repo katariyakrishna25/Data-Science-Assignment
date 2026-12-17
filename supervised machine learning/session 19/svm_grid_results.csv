@@ -1,0 +1,7 @@
+params,mean_test_score,rank_test_score
+"{'svc__C': 0.5, 'svc__gamma': 'scale'}",0.4240151524375595,6
+"{'svc__C': 0.5, 'svc__gamma': 0.05}",0.428283032305135,5
+"{'svc__C': 1, 'svc__gamma': 'scale'}",0.44062040688100806,2
+"{'svc__C': 1, 'svc__gamma': 0.05}",0.4291624690604892,4
+"{'svc__C': 5, 'svc__gamma': 'scale'}",0.4704140946828062,1
+"{'svc__C': 5, 'svc__gamma': 0.05}",0.4305963666638599,3
